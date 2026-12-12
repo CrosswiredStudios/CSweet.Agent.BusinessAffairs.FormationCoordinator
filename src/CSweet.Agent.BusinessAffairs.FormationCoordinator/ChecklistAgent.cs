@@ -7,7 +7,7 @@ public sealed class ChecklistAgent : CSweetAgentBase
 {
     public const string Capability = "business-affairs.formation-checklist.v1";
     public override string AgentId => "com.csweet.business-affairs.formation-coordinator";
-    public override string Version => "0.1.0";
+    public override string Version => "0.1.1";
 
     protected override Task<AgentWorkResult> ExecuteCapabilityCoreAsync(AgentCapabilityRequest request,
         AgentRuntimeContext context, CancellationToken cancellationToken)
