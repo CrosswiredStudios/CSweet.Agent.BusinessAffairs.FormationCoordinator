@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="src/CSweet.Agent.BusinessAffairs.FormationCoordinator/CSweet.Agent.BusinessAffairs.FormationCoordinator.csproj" />
+  <Project Path="tests/CSweet.Agent.BusinessAffairs.FormationCoordinator.Tests/CSweet.Agent.BusinessAffairs.FormationCoordinator.Tests.csproj" />
+</Solution>

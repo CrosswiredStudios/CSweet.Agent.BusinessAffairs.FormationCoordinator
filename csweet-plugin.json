@@ -1,0 +1,194 @@
+{
+  "$schema": "https://raw.githubusercontent.com/CrosswiredStudios/CSweet.Agent.Sdk/main/schemas/csweet-plugin.v2.schema.json",
+  "manifestVersion": "2.0",
+  "kind": "agent",
+  "rolePolicy": {
+    "baseType": "individual-contributor",
+    "profile": "individual-contributor.v1",
+    "requiresProject": false,
+    "declaredRoleKeys": [
+      "formation-coordinator"
+    ],
+    "specializationKeys": [
+      "formation-checklist"
+    ]
+  },
+  "id": "com.csweet.business-affairs.formation-coordinator",
+  "name": "Formation Coordinator",
+  "version": "0.1.0",
+  "publisher": {
+    "id": "com.csweet",
+    "name": "C-Sweet"
+  },
+  "runtime": {
+    "type": "dotnet-project",
+    "projectPath": "src/CSweet.Agent.BusinessAffairs.FormationCoordinator/CSweet.Agent.BusinessAffairs.FormationCoordinator.csproj",
+    "targetFramework": "net10.0",
+    "defaultActivationMode": "OnDemand",
+    "defaultTickFrequencySeconds": 300,
+    "supportsMultipleInstallations": true,
+    "maximumConcurrentJobs": 1
+  },
+  "protocol": {
+    "minimumVersion": "2.0",
+    "maximumVersion": "2.x"
+  },
+  "provides": [
+    {
+      "name": "business-affairs.formation-checklist.v1",
+      "description": "Checks a US formation inventory for missing registration and organization records.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "idempotencyKey": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[a-zA-Z0-9:_-]+$"
+          },
+          "topic": {
+            "type": "string",
+            "enum": [
+              "formation"
+            ]
+          },
+          "facts": {
+            "type": "array",
+            "maxItems": 9,
+            "items": {
+              "type": "string",
+              "enum": [
+                "structure=sole",
+                "structure=llc",
+                "structure=corporation",
+                "structure=partnership",
+                "state=AL",
+                "state=AK",
+                "state=AZ",
+                "state=AR",
+                "state=CA",
+                "state=CO",
+                "state=CT",
+                "state=DE",
+                "state=DC",
+                "state=FL",
+                "state=GA",
+                "state=HI",
+                "state=ID",
+                "state=IL",
+                "state=IN",
+                "state=IA",
+                "state=KS",
+                "state=KY",
+                "state=LA",
+                "state=ME",
+                "state=MD",
+                "state=MA",
+                "state=MI",
+                "state=MN",
+                "state=MS",
+                "state=MO",
+                "state=MT",
+                "state=NE",
+                "state=NV",
+                "state=NH",
+                "state=NJ",
+                "state=NM",
+                "state=NY",
+                "state=NC",
+                "state=ND",
+                "state=OH",
+                "state=OK",
+                "state=OR",
+                "state=PA",
+                "state=RI",
+                "state=SC",
+                "state=SD",
+                "state=TN",
+                "state=TX",
+                "state=UT",
+                "state=VT",
+                "state=VA",
+                "state=WA",
+                "state=WV",
+                "state=WI",
+                "state=WY",
+                "have=name",
+                "have=location",
+                "have=agent",
+                "have=members",
+                "have=directors",
+                "have=shares",
+                "have=partners",
+                "have=permits",
+                "have=tax-ids"
+              ]
+            },
+            "uniqueItems": true
+          }
+        },
+        "required": [
+          "idempotencyKey",
+          "topic",
+          "facts"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "checks": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 3,
+            "items": {
+              "type": "string",
+              "enum": [
+                "location",
+                "agent",
+                "name",
+                "governance",
+                "tax-ids",
+                "permits",
+                "receipt"
+              ]
+            },
+            "uniqueItems": true
+          }
+        },
+        "required": [
+          "checks"
+        ],
+        "additionalProperties": false
+      },
+      "executionTimeoutSeconds": 30,
+      "idempotency": "caller-key",
+      "riskClass": "standard"
+    }
+  ],
+  "requires": [],
+  "events": {
+    "subscribes": []
+  },
+  "configuration": [],
+  "credentials": [],
+  "webAccess": {
+    "mode": "None",
+    "rules": []
+  },
+  "ui": [],
+  "catalog": {
+    "summary": "Checks a US formation inventory for missing registration and organization records.",
+    "longDescription": "Checks a US formation inventory for missing registration and organization records. Returns up to three administrative follow-up topics for the requesting agent. Cannot advise, sign, pay or file.",
+    "accentColor": "#266461",
+    "category": "Business Affairs",
+    "role": {
+      "key": "formation-coordinator",
+      "name": "Formation Coordinator"
+    },
+    "keywords": [
+      "formation"
+    ],
+    "documentationUrl": "README.md"
+  }
+}
